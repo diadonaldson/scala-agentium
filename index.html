@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Scala Agentium — The Ladder of Agents, Governed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --teal: #17606F;
+        --teal-deep: #0F4754;
+        --teal-dark: #0C2E36;
+        --sage: #69988C;
+        --sage-light: #DCE9E3;
+        --peach: #FFB47E;
+        --peach-deep: #C96A2B;
+        --peach-soft: #FFE9D2;
+        --cream: #FAF0DA;
+        --cream-soft: #FFFCF2;
+        --burgundy: #7D1B37;
+        --burgundy-bright: #9E2447;
+
+        --bg: var(--cream);
+        --surface: #FFFEF9;
+        --surface-2: #F3EAD0;
+        --surface-teal: var(--teal);
+        --ink: #122E35;
+        --muted: #5C6E6A;
+        --faint: #8A9A94;
+        --line: #E6DCC0;
+        --line-strong: #D8C99E;
+        --accent: var(--teal);
+        --accent-ink: #FFFFFF;
+        --accent-soft: #DCE9E3;
+        --good: #2F7A63;
+        --good-soft: #E0EDE6;
+        --warn: #9A5A14;
+        --warn-soft: #FFEFD6;
+        --bad: var(--burgundy);
+        --bad-soft: #F9E3E8;
+        --halt: var(--burgundy);
+        --code-bg: #0F3540;
+        --code-ink: #F3EAD0;
+        --shadow: 0 12px 32px rgba(23, 96, 111, .10), 0 2px 8px rgba(125, 27, 55, .04);
+        --shadow-sm: 0 4px 16px rgba(23, 96, 111, .08);
+        --radius: 20px;
+        --radius-sm: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0B222A;
+          --surface: #132F38;
+          --surface-2: #1B3E48;
+          --surface-teal: #0F3540;
+          --ink: #FAF0DA;
+          --muted: #A9BDB3;
+          --faint: #7D968C;
+          --line: #23444E;
+          --line-strong: #2E5560;
+          --accent: #8FC1B1;
+          --accent-ink: #0B222A;
+          --accent-soft: #1C3D3A;
+          --good: #8FC1B1;
+          --good-soft: #17352E;
+          --warn: #FFB47E;
+          --warn-soft: #3A2A18;
+          --bad: #E88AA3;
+          --bad-soft: #3D1E2A;
+          --halt: #E88AA3;
+          --code-bg: #07181E;
+          --code-ink: #F3EAD0;
+          --shadow: 0 12px 32px rgba(0, 0, 0, .38);
+          --shadow-sm: 0 4px 16px rgba(0, 0, 0, .28);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      button { font: inherit; cursor: pointer; }
+      a { color: var(--accent); }
+
+      .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 20px 56px; }
+
+      /* ---------- status header — deep teal hero ---------- */
+      .statusbar {
+        display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px;
+        background: var(--teal);
+        color: #FAF0DA;
+        border-radius: 24px;
+        padding: 26px 28px 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      @media (prefers-color-scheme: dark) {
+        .statusbar { background: #0F3540; border: 1px solid var(--line); }
+      }
+      .statusbar::after {
+        content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px;
+        background: linear-gradient(to bottom, var(--peach), var(--burgundy));
+        opacity: .95;
+      }
+      .statusbar h1 {
+        font-family: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+        font-size: 36px; line-height: 1; margin: 0; font-weight: 600; letter-spacing: -.02em;
+        color: #FFFFFF;
+      }
+      .statusbar h1 .latin-rung { color: var(--peach); font-style: italic; }
+      .statusbar .tagline {
+        font-family: "IBM Plex Serif", Georgia, serif; font-style: italic;
+        color: #FAF0DA; font-size: 16px; margin-top: 6px; opacity: .95;
+      }
+      .statusbar .sub { color: rgba(250,240,218,.82); font-size: 13.5px; margin-top: 8px; max-width: 560px; line-height: 1.5; }
+      .health {
+        order: 10; flex: 1 1 100%;
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,.14); color: #DCE9E3;
+        border: 1px solid rgba(255,255,255,.18);
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+        padding: 8px 14px; border-radius: 999px; white-space: normal; line-height: 1.45; margin-top: 2px;
+      }
+      .health .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #8FC1B1; box-shadow: 0 0 0 3px rgba(143,193,177,.25); }
+      .health.warn { background: rgba(255,180,126,.18); color: #FFD9B3; border-color: rgba(255,180,126,.35); }
+      .health.warn .dot { background: var(--peach); box-shadow: 0 0 0 3px rgba(255,180,126,.22); }
+      .health.bad { background: rgba(125,27,55,.45); color: #FFC9D6; border-color: rgba(255,180,190,.35); }
+      .health.bad .dot { background: #FF8FA8; box-shadow: 0 0 0 3px rgba(255,143,168,.22); }
+      .clock { color: rgba(250,240,218,.75); font-size: 12.5px; align-self: center; }
+      .spacer { flex: 1 1 auto; }
+      .btn {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 13.5px;
+        display: inline-flex; align-items: center; gap: 8px;
+        transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+      }
+      .btn:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+      .statusbar .btn {
+        background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); color: #FAF0DA;
+        backdrop-filter: blur(6px);
+      }
+      .statusbar .btn:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); box-shadow: none; }
+      .btn-accent { background: var(--teal); border-color: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-accent { background: var(--sage); border-color: var(--sage); color: #0B222A; } }
+      .btn-halt { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+      .statusbar .btn-halt { background: var(--burgundy); border-color: #9E2447; color: #fff; }
+      .statusbar .btn-halt:hover { background: #9E2447; }
+      @media (prefers-color-scheme: dark) { .btn-halt { background: #7D1B37; border-color: #9E2447; color: #FFE9EE; } .statusbar .btn-halt { color: #FFE9EE; } }
+      .btn-halt.armed { background: #122E35 !important; border-color: #122E35 !important; color: #FAF0DA !important; }
+      .btn-small { padding: 6px 12px; font-size: 12.5px; border-radius: 999px; min-height: 2.25rem; }
+
+      /* ---------- header action pills ---------- */
+      .hdr-actions { display: grid; grid-template-columns: auto auto; gap: 8px; align-items: center; }
+      #pauseBtn { grid-column: 1; grid-row: 1; }
+      #haltAllBtn { grid-column: 2; grid-row: 1; }
+      #evalBtn { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: center; }
+      .btn-restart { background: var(--sage); border-color: var(--sage); color: #0F2B33; }
+      .statusbar .btn-restart { background: var(--sage); border-color: var(--sage); color: #0F2B33; }
+      .statusbar .btn-restart:hover { background: #7CAFA0; border-color: #7CAFA0; }
+
+      /* ---------- alert ---------- */
+      .alert {
+        display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+        background: #FFF3DC; border: 1px solid #EAC99A;
+        border-radius: 16px; padding: 14px 18px; margin: 16px 0 16px;
+        font-size: 14px; box-shadow: var(--shadow-sm);
+      }
+      @media (prefers-color-scheme: dark) { .alert { background: #2E2416; border-color: #5A4423; } }
+      .alert strong { color: var(--burgundy); }
+      @media (prefers-color-scheme: dark) { .alert strong { color: var(--peach); } }
+      .alert .alert-body { flex: 1; min-width: 220px; }
+      .alert button { flex: none; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px;
+      }
+      .kpi {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        padding: 16px 18px 14px; box-shadow: var(--shadow-sm);
+      }
+      .kpi:nth-child(1) { background: var(--teal); border-color: var(--teal); color: #FAF0DA; }
+      .kpi:nth-child(1) .label { color: rgba(250,240,218,.75); }
+      .kpi:nth-child(1) .value { color: #fff; }
+      .kpi:nth-child(1) .delta { color: rgba(250,240,218,.82); }
+      .kpi:nth-child(3) { border-color: #EAC99A; background: #FFFCF2; }
+      @media (prefers-color-scheme: dark) {
+        .kpi:nth-child(1) { background: #0F3540; border-color: #23444E; }
+        .kpi:nth-child(3) { background: var(--surface); border-color: var(--line); }
+      }
+      .kpi .label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+      .kpi .value { font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 600; margin-top: 6px; line-height: 1; letter-spacing: -.02em; color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .kpi .value { color: var(--cream); } .kpi:nth-child(1) .value { color: #fff; } }
+      .kpi .delta { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+      .kpi .delta.up { color: var(--bad); }
+      .kpi .delta.good { color: var(--good); font-weight: 600; }
+
+      /* ---------- eval criteria card ---------- */
+      .eval-card { margin-bottom: 16px; }
+      .weight-chip {
+        background: var(--accent-soft); color: var(--teal);
+        font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+        letter-spacing: .03em; vertical-align: 2px; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .weight-chip { color: var(--sage); } }
+      .criterion.off { opacity: .55; }
+      .criterion.off .weight-chip { background: var(--surface-2); color: var(--muted); }
+      .criteria-foot { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+      /* ---------- layout ---------- */
+      .grid { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 16px; align-items: start; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow-sm);
+      }
+      .card + .card { margin-top: 16px; }
+      .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .card-head h2 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+      .card-head .hint { color: var(--muted); font-size: 12.5px; }
+      .card-head .spacer { flex: 1; }
+
+      /* ---------- registry controls ---------- */
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+      .search {
+        flex: 1 1 200px; display: flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; background: #FFFEF9;
+        color: var(--muted);
+      }
+      @media (prefers-color-scheme: dark) { .search { background: #0F2A33; } }
+      .search:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(23,96,111,.12); }
+      .search input {
+        border: 0; outline: 0; background: transparent; color: var(--ink);
+        font: inherit; font-size: 14px; width: 100%; min-height: 2.5rem;
+      }
+      .search input::placeholder { color: var(--faint); }
+      .chip {
+        border: 1px solid var(--line); background: transparent; color: var(--muted);
+        border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+        transition: all .15s ease;
+      }
+      .chip:hover { border-color: var(--sage); color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .chip:hover { color: var(--cream); } }
+      .chip[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { background: var(--sage); color: #0B222A; border-color: var(--sage); } }
+
+      /* ---------- agent rows ---------- */
+      .agent {
+        border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+        display: grid; grid-template-columns: 1fr auto; gap: 6px 14px;
+        background: #FFFEF9; transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+      }
+      @media (prefers-color-scheme: dark) { .agent { background: #162F38; } }
+      .agent:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+      .agent + .agent { margin-top: 10px; }
+      .agent.is-halted { opacity: .78; border-style: dashed; border-color: #D8A0B0; background: #FFF7F7; }
+      @media (prefers-color-scheme: dark) { .agent.is-halted { background: #2A1E26; border-color: #5A3342; } }
+      .agent-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+      .status-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .status-dot.running { background: var(--sage); animation: pulse 2s infinite; }
+      .status-dot.idle { background: var(--faint); }
+      .status-dot.paused { background: var(--peach); box-shadow: 0 0 0 2px rgba(255,180,126,.35); }
+      .status-dot.halted { background: var(--burgundy); }
+      @media (prefers-color-scheme: dark) { .status-dot.halted { background: var(--bad); } }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(105, 152, 140, .45); }
+        70% { box-shadow: 0 0 0 7px rgba(105, 152, 140, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(105, 152, 140, 0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .status-dot.running { animation: none; }
+        * { transition: none !important; }
+      }
+      .agent-name { font-weight: 700; font-size: 15.5px; }
+      .agent-name button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; }
+      .agent-name button:hover { color: var(--accent); text-decoration: underline; }
+      .badge {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700;
+        padding: 3px 9px; border-radius: 999px; letter-spacing: .05em;
+      }
+      .badge.running { background: var(--good-soft); color: var(--good); }
+      .badge.idle { background: var(--surface-2); color: var(--muted); }
+      .badge.paused { background: var(--peach-soft); color: #8A4A12; }
+      @media (prefers-color-scheme: dark) { .badge.paused { background: var(--warn-soft); color: var(--warn); } }
+      .badge.halted { background: var(--bad-soft); color: var(--bad); }
+      .agent-meta { color: var(--muted); font-size: 13px; grid-column: 1 / -1; }
+      .agent-meta .mono { font-size: 12.5px; }
+      .agent-stats {
+        grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+        margin-top: 6px;
+      }
+      .stat .s-label { font-size: 11px; color: var(--faint); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+      .stat .s-value { font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 600; }
+      .evalbar { height: 6px; border-radius: 999px; background: var(--surface-2); margin-top: 6px; overflow: hidden; }
+      .evalbar > div { height: 100%; border-radius: 999px; background: var(--teal); }
+      @media (prefers-color-scheme: dark) { .evalbar > div { background: var(--sage); } }
+      .evalbar.low > div { background: var(--peach-deep); }
+      @media (prefers-color-scheme: dark) { .evalbar.low > div { background: var(--peach); } }
+      .budgetbar { height: 6px; border-radius: 999px; background: var(--surface-2); margin-top: 6px; overflow: hidden; }
+      .budgetbar > div { height: 100%; background: var(--sage); }
+      .budgetbar.hot > div { background: var(--peach); }
+      .budgetbar.over > div { background: var(--burgundy); }
+      @media (prefers-color-scheme: dark) { .budgetbar.over > div { background: var(--bad); } }
+      .agent-actions { display: flex; gap: 8px; align-items: start; }
+      .icon-btn {
+        width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+        transition: all .15s ease;
+      }
+      .icon-btn:hover { border-color: var(--sage); color: var(--teal); box-shadow: var(--shadow-sm); }
+      @media (prefers-color-scheme: dark) { .icon-btn:hover { color: var(--cream); } }
+      .icon-btn.danger { color: var(--bad); }
+      .icon-btn.danger:hover { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+      .icon-btn svg { width: 17px; height: 17px; }
+      .empty-note { color: var(--muted); padding: 22px 6px; text-align: center; font-size: 14px; }
+
+      /* ---------- budget editor ---------- */
+      .budget-edit {
+        grid-column: 1 / -1; margin-top: 10px;
+        background: var(--surface-2); border: 1px solid var(--line-strong);
+        border-radius: 14px; padding: 14px 16px;
+      }
+      .budget-edit label {
+        display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+      }
+      .be-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .be-input {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--surface); border: 1px solid var(--line-strong);
+        border-radius: 999px; padding: 0 14px;
+      }
+      .be-input:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(23,96,111,.12); }
+      .be-input .cur { font-family: "IBM Plex Mono", monospace; color: var(--muted); font-weight: 600; }
+      .be-input input {
+        border: 0; outline: 0; background: transparent; color: var(--ink);
+        font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 600;
+        width: 96px; min-height: 2.4rem;
+      }
+      .be-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .be-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+      .be-note.error { color: var(--bad); font-weight: 600; }
+
+      /* ---------- audit feed ---------- */
+      .feed { max-height: 520px; overflow-y: auto; margin: 0 -6px; padding: 0 6px; }
+      .event { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .event:last-child { border-bottom: 0; }
+      .event .t { font-family: "IBM Plex Mono", monospace; color: var(--faint); font-size: 11.5px; padding-top: 2px; }
+      .event .what { min-width: 0; }
+      .event .who { font-weight: 600; }
+      .tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700;
+        padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; letter-spacing: .02em;
+      }
+      .tag.tool { background: var(--accent-soft); color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .tag.tool { color: var(--sage); } }
+      .tag.policy { background: var(--peach-soft); color: #8A4A12; }
+      @media (prefers-color-scheme: dark) { .tag.policy { background: var(--warn-soft); color: var(--warn); } }
+      .tag.system { background: var(--surface-2); color: var(--muted); }
+      .tag.alert { background: var(--bad-soft); color: var(--bad); }
+      .tag.eval { background: var(--good-soft); color: var(--good); }
+      .live-pill { display: inline-flex; align-items: center; gap: 6px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; color: var(--good); }
+      .live-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); animation: pulse 2s infinite; }
+      .live-pill.off { color: var(--muted); }
+      .live-pill.off .dot { background: var(--faint); animation: none; }
+
+      /* ---------- chart ---------- */
+      .chart-wrap { margin-top: 4px; }
+      .chart-wrap svg { width: 100%; height: auto; display: block; }
+      .chart-legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+      .chart-legend .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      /* ---------- policies ---------- */
+      .policies { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .policy-row {
+        display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line);
+      }
+      .policy-row:last-child { border-bottom: 0; }
+      .policy-row .p-text { flex: 1; min-width: 0; }
+      .policy-row .p-name { font-weight: 600; font-size: 14.5px; }
+      .policy-row .p-desc { color: var(--muted); font-size: 13px; margin-top: 1px; }
+      .switch {
+        flex: none; width: 46px; height: 27px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface-2); position: relative; padding: 0; margin-top: 2px;
+      }
+      .switch::after {
+        content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px;
+        border-radius: 50%; background: var(--surface); border: 1px solid var(--line);
+        transition: left .18s ease, background .18s ease;
+      }
+      .switch[aria-checked="true"] { background: var(--teal); border-color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .switch[aria-checked="true"] { background: var(--sage); border-color: var(--sage); } }
+      .switch[aria-checked="true"]::after { left: 21px; background: #fff; border-color: transparent; }
+      pre.code {
+        background: var(--code-bg); color: var(--code-ink); border-radius: 16px;
+        padding: 18px; font-family: "IBM Plex Mono", monospace; font-size: 12.8px; line-height: 1.65;
+        overflow-x: auto; margin: 0; white-space: pre; border: 1px solid rgba(105,152,140,.25);
+      }
+      pre.code .k { color: #FFB47E; }
+      pre.code .s { color: #A8CFC2; }
+      pre.code .n { color: #FAF0DA; }
+      pre.code .c { color: #8AA8A0; font-style: italic; }
+
+      /* ---------- architecture ---------- */
+      .arch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .arch-step {
+        border: 1px solid var(--line); border-radius: 16px; padding: 18px; position: relative; background: #FFFCF2;
+      }
+      @media (prefers-color-scheme: dark) { .arch-step { background: #162F38; } }
+      .arch-step .n {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; color: var(--burgundy);
+        background: var(--peach-soft); display: inline-block; padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      @media (prefers-color-scheme: dark) { .arch-step .n { color: var(--peach); background: #3A2A18; } }
+      .arch-step h3 { margin: 0 0 5px; font-size: 15px; color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .arch-step h3 { color: var(--cream); } }
+      .arch-step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+      .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 28px; margin: 16px 0 0; padding: 0; list-style: none; }
+      .principles li { padding: 10px 0 10px 26px; position: relative; font-size: 14px; border-bottom: 1px solid var(--line); }
+      .principles li::before {
+        content: ""; position: absolute; left: 2px; top: 17px; width: 9px; height: 9px;
+        border-radius: 50%; background: var(--sage);
+      }
+      .principles li strong { display: block; font-size: 14px; }
+      .principles li span { color: var(--muted); font-size: 13px; }
+
+      footer { margin-top: 28px; color: var(--muted); font-size: 12.5px; text-align: center; line-height: 1.6; }
+      footer em { color: var(--teal); }
+      @media (prefers-color-scheme: dark) { footer em { color: var(--peach); } }
+
+      /* ---------- drawer ---------- */
+      .scrim {
+        position: fixed; inset: 0; background: rgba(12, 46, 54, .52); opacity: 0; pointer-events: none;
+        transition: opacity .2s ease; z-index: 40; backdrop-filter: blur(2px);
+      }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+      .drawer {
+        position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 50;
+        background: var(--surface); border-left: 4px solid var(--teal); box-shadow: var(--shadow);
+        transform: translateX(102%); transition: transform .24s ease; overflow-y: auto;
+        padding: 24px 22px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (prefers-color-scheme: dark) { .drawer { border-left-color: var(--sage); } }
+      .drawer.open { transform: translateX(0); }
+      .drawer-head { display: flex; align-items: flex-start; gap: 10px; }
+      .drawer-head h2 { margin: 0; font-size: 19px; }
+      .drawer .close-x { margin-left: auto; }
+      .kv { display: grid; grid-template-columns: 110px 1fr; gap: 7px 14px; font-size: 13.5px; margin: 16px 0; }
+      .kv dt { color: var(--muted); }
+      .kv dd { margin: 0; font-weight: 500; }
+      .drawer h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--teal); margin: 22px 0 8px; font-weight: 700; }
+      @media (prefers-color-scheme: dark) { .drawer h3 { color: var(--peach); } }
+      .tool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tool-chips .mono {
+        font-size: 12px; background: var(--accent-soft); color: var(--teal); border-radius: 999px; padding: 5px 10px; font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) { .tool-chips .mono { color: var(--cream); } }
+      .evalhist { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 6px; }
+      .evalhist .bar { flex: 1; background: var(--teal); border-radius: 6px 6px 2px 2px; min-height: 6px; position: relative; }
+      @media (prefers-color-scheme: dark) { .evalhist .bar { background: var(--sage); } }
+      .evalhist .bar:nth-child(3n) { background: var(--sage); }
+      .evalhist .bar:nth-child(4n) { background: var(--peach); }
+      .evalhist .bar:hover::after {
+        content: attr(data-v); position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink);
+      }
+      .drawer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+
+      /* ---------- toast ---------- */
+      .toast {
+        position: fixed; left: 50%; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px); background: var(--teal-dark); color: var(--cream);
+        padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+        box-shadow: 0 12px 28px rgba(12,46,54,.28);
+        opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 60;
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      @media (prefers-color-scheme: dark) { .toast { background: var(--cream); color: #0B222A; } }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 1020px) {
+        .grid { grid-template-columns: 1fr; }
+        .kpis { grid-template-columns: repeat(3, 1fr); }
+        .arch { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding: 12px 12px 44px; }
+        .statusbar { padding: 20px 18px; border-radius: 20px; }
+        .statusbar h1 { font-size: 28px; }
+        .statusbar .tagline { font-size: 15px; }
+        .kpis { grid-template-columns: repeat(2, 1fr); }
+        .kpi .value { font-size: 22px; }
+        .kpi { padding: 14px; }
+        .card { padding: 16px; border-radius: 18px; }
+        .agent { padding: 14px; }
+        .agent-stats { grid-template-columns: repeat(2, 1fr); }
+        .policies { grid-template-columns: 1fr; }
+        .arch { grid-template-columns: 1fr; }
+        .principles { grid-template-columns: 1fr; }
+        .feed { max-height: 420px; }
+        .alert { align-items: flex-start; }
+        .hdr-actions { flex: 1 1 100%; grid-template-columns: 1fr auto; }
+        #pauseBtn { grid-column: 2; grid-row: 1; justify-self: end; }
+        #evalBtn { grid-column: 1; grid-row: 2; justify-self: start; }
+        #haltAllBtn { grid-column: 2; grid-row: 2; justify-self: end; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===================== STATUS HEADER ===================== -->
+      <header class="statusbar">
+        <div>
+          <h1>Scala <span class="latin-rung">Agentium</span></h1>
+          <div class="tagline">The ladder of agents, governed.</div>
+          <div class="sub">Every agent your company runs, ranked on the ladder: what it costs, what it did, and the switch to stop it.</div>
+        </div>
+        <span class="health"><span class="dot"></span><span id="healthText">ALL SYSTEMS NOMINAL</span></span>
+        <div class="spacer"></div>
+        <span class="clock mono" id="clock">--:--:--</span>
+        <div class="hdr-actions">
+          <button class="btn" id="pauseBtn" type="button" aria-pressed="false">Pause live feed</button>
+          <button class="btn btn-halt" id="haltAllBtn" type="button">Halt All Agents</button>
+          <button class="btn" id="evalBtn" type="button" aria-expanded="false" aria-controls="evalCard">Show Eval Score Criteria</button>
+        </div>
+      </header>
+
+      <!-- ===================== ALERT ===================== -->
+      <div class="alert" id="budgetAlert" role="status">
+        <div class="alert-body">
+          <strong>Budget warning —</strong> <span id="budgetAlertText">Invoice Chaser has used 92% of its December budget ($460 of $500) with 16 days left in the month.</span>
+        </div>
+        <button class="btn btn-small" id="raiseCapBtn" type="button">Raise cap by $100</button>
+        <button class="btn btn-small" id="dismissAlertBtn" type="button">Dismiss</button>
+      </div>
+
+      <!-- ===================== EVAL CRITERIA ===================== -->
+      <section class="card eval-card" id="evalCard" aria-label="Eval score criteria" hidden>
+        <div class="card-head">
+          <h2>Eval Score Criteria</h2>
+          <span class="hint">Each agent's eval score is a weighted blend of the cost-to-value criteria below. Turn one off and every score on the board recalculates — the weights renormalize across the criteria still on.</span>
+        </div>
+        <div id="criteriaList"></div>
+        <div class="criteria-foot mono" id="criteriaSummary"></div>
+      </section>
+
+      <!-- ===================== KPIs ===================== -->
+      <section class="kpis" aria-label="Fleet metrics">
+        <div class="kpi">
+          <div class="label">Agents running</div>
+          <div class="value" id="kpiAgents">–</div>
+          <div class="delta" id="kpiAgentsDelta">of 8 registered</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Runs today</div>
+          <div class="value" id="kpiRuns">–</div>
+          <div class="delta good" id="kpiRunsDelta">▲ live</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Spend today</div>
+          <div class="value" id="kpiSpend">–</div>
+          <div class="delta" id="kpiSpendDelta">projected $212 by midnight</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Avg eval score</div>
+          <div class="value" id="kpiEval">–</div>
+          <div class="delta good">▲ 1.8 pts this week</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Awaiting approval</div>
+          <div class="value" id="kpiApprovals">2</div>
+          <div class="delta">human gates in the queue</div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <!-- ===================== REGISTRY ===================== -->
+        <section class="card" aria-label="Agent registry">
+          <div class="card-head">
+            <h2>Agent registry</h2>
+            <span class="hint">Select an agent to inspect its tools, budget, and eval history.</span>
+          </div>
+          <div class="controls">
+            <label class="search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Search agents or teams…" aria-label="Search agents or teams" />
+            </label>
+            <div role="group" aria-label="Filter by status" id="filterChips">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="chip" type="button" data-filter="running" aria-pressed="false">Running</button>
+              <button class="chip" type="button" data-filter="idle" aria-pressed="false">Idle</button>
+              <button class="chip" type="button" data-filter="paused" aria-pressed="false">Paused</button>
+              <button class="chip" type="button" data-filter="halted" aria-pressed="false">Halted</button>
+            </div>
+          </div>
+          <div id="agentList"></div>
+          <p class="empty-note" id="emptyNote" hidden>No agents match that filter.</p>
+        </section>
+
+        <!-- ===================== RIGHT RAIL ===================== -->
+        <div>
+          <section class="card" aria-label="Audit trail">
+            <div class="card-head">
+              <h2>Audit trail</h2>
+              <span class="live-pill" id="livePill"><span class="dot"></span>LIVE</span>
+              <div class="spacer"></div>
+              <span class="hint">Immutable, append-only</span>
+            </div>
+            <div class="feed" id="feed" aria-live="off"></div>
+          </section>
+
+          <section class="card" aria-label="Spend">
+            <div class="card-head">
+              <h2>Spend — last 14 days</h2>
+              <div class="spacer"></div>
+              <span class="hint mono" id="spendTotal">14-day total $2,314</span>
+            </div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 340 150" role="img" aria-label="Line chart of daily agent spend over the last 14 days, trending upward from about 118 dollars to about 196 dollars">
+                <g stroke="var(--line)" stroke-width="1">
+                  <line x1="34" y1="18" x2="316" y2="18"/>
+                  <line x1="34" y1="58" x2="316" y2="58"/>
+                  <line x1="34" y1="98" x2="316" y2="98"/>
+                  <line x1="34" y1="128" x2="316" y2="128"/>
+                </g>
+                <g fill="var(--faint)" font-family="IBM Plex Mono, monospace" font-size="9">
+                  <text x="2" y="21">$220</text>
+                  <text x="2" y="61">$160</text>
+                  <text x="2" y="101">$100</text>
+                  <text x="8" y="141">Dec 2</text>
+                  <text x="160" y="141">Dec 9</text>
+                  <text x="282" y="141">Dec 15</text>
+                </g>
+                <path id="spendArea" d="M34,96 L56,90 L78,99 L100,82 L122,88 L144,74 L166,80 L188,64 L210,70 L232,55 L254,60 L276,44 L298,48 L316,36 L316,128 L34,128 Z" fill="var(--accent)" opacity="0.14"/>
+                <path id="spendLine" d="M34,96 L56,90 L78,99 L100,82 L122,88 L144,74 L166,80 L188,64 L210,70 L232,55 L254,60 L276,44 L298,48 L316,36" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                <circle id="spendDot" cx="316" cy="36" r="4" fill="var(--accent)"/>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><span class="swatch" style="background:var(--accent)"></span>All agents</span>
+              <span>Peak day: <strong class="mono" style="color:var(--ink)">$204</strong> (Dec 12)</span>
+              <span>Budget pace: <strong class="mono" style="color:var(--good)">on track</strong></span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ===================== POLICIES ===================== -->
+      <section class="card" style="margin-top:16px" aria-label="Guardrail policies">
+        <div class="card-head">
+          <h2>Guardrails &amp; policy</h2>
+          <span class="hint">Enforced at the gateway, before any tool call runs. Changes apply to the whole fleet and are written to the audit trail.</span>
+        </div>
+        <div class="policies">
+          <div id="policyList"></div>
+          <div>
+            <pre class="code" aria-label="Example agent policy in YAML"><span class="c"># policy: po-watcher.yaml</span>
+<span class="k">agent:</span> <span class="s">po-watcher</span>
+<span class="k">owner:</span> <span class="s">procurement</span>
+<span class="k">budget:</span>
+  <span class="k">monthly_usd:</span> <span class="n">400</span>
+  <span class="k">hard_stop:</span> <span class="n">true</span>
+<span class="k">tools:</span>
+  - <span class="s">erp.read</span>
+  - <span class="s">email.draft</span>
+<span class="k">approvals:</span>
+  <span class="k">required_for:</span> [<span class="s">email.send</span>, <span class="s">erp.write</span>]
+<span class="k">evals:</span>
+  <span class="k">suite:</span> <span class="s">procurement-v3</span>
+  <span class="k">min_score:</span> <span class="n">85</span>
+  <span class="k">on_fail:</span> <span class="s">pause_and_page_owner</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ARCHITECTURE ===================== -->
+      <section class="card" style="margin-top:16px" aria-label="How it works">
+        <div class="card-head">
+          <h2>How Scala Agentium works</h2>
+          <span class="hint">Agents never touch a tool directly. Every request climbs the ladder through one governed path.</span>
+        </div>
+        <div class="arch">
+          <div class="arch-step">
+            <span class="n">RUNG 01 · GATEWAY</span>
+            <h3>One front door</h3>
+            <p>Every agent call — model, tool, or API — routes through a single gateway that knows who is asking and why.</p>
+          </div>
+          <div class="arch-step">
+            <span class="n">RUNG 02 · POLICY</span>
+            <h3>Checked before it runs</h3>
+            <p>Budget, tool allowlist, and approval rules are evaluated per call. Denied calls never execute — and the denial is logged.</p>
+          </div>
+          <div class="arch-step">
+            <span class="n">RUNG 03 · RUNTIME</span>
+            <h3>Metered execution</h3>
+            <p>Tokens, latency, and cost are metered per run and attributed to an agent, a team, and a budget line in real time.</p>
+          </div>
+          <div class="arch-step">
+            <span class="n">RUNG 04 · AUDIT</span>
+            <h3>Nothing unrecorded</h3>
+            <p>Inputs, outputs, tool calls, approvals, and halts land in an append-only trail you can replay run by run.</p>
+          </div>
+        </div>
+        <ul class="principles">
+          <li><strong>Kill switches are real</strong><span>Halting an agent revokes its gateway token mid-run — not a note in a spreadsheet.</span></li>
+          <li><strong>Budgets are enforced, not reported</strong><span>Hard stops fire at the cap. Finance sees the same numbers engineering does.</span></li>
+          <li><strong>Evals gate promotion</strong><span>An agent version that drops below its eval floor is paused automatically and its owner is paged.</span></li>
+          <li><strong>Humans stay in the loop where it counts</strong><span>Sends, payments, and writes wait for approval. Reads and drafts don't.</span></li>
+        </ul>
+      </section>
+
+      <footer>
+        Scala Agentium — <em>the ladder of agents, governed.</em> A concept build with a simulated demo fleet. Every control on this page works against the live demo state.
+      </footer>
+    </div>
+
+    <!-- ===================== DRAWER ===================== -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-label="Agent details" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <h2 id="dName">Agent</h2>
+          <div class="sub mono" id="dId" style="color:var(--muted); font-size:12.5px"></div>
+        </div>
+        <button class="icon-btn close-x" id="drawerClose" type="button" aria-label="Close agent details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div id="dBadge" style="margin-top:10px"></div>
+      <dl class="kv">
+        <dt>Model</dt><dd class="mono" id="dModel"></dd>
+        <dt>Owner team</dt><dd id="dTeam"></dd>
+        <dt>Version</dt><dd class="mono" id="dVersion"></dd>
+        <dt>Runs today</dt><dd class="mono" id="dRuns"></dd>
+        <dt>Success rate</dt><dd class="mono" id="dSuccess"></dd>
+        <dt>Last active</dt><dd class="mono" id="dLast"></dd>
+      </dl>
+      <h3>Monthly budget</h3>
+      <div style="font-size:13.5px"><span class="mono" id="dBudgetText"></span></div>
+      <div class="budgetbar" id="dBudgetBar" style="height:8px"><div></div></div>
+      <h3>Allowed tools</h3>
+      <div class="tool-chips" id="dTools"></div>
+      <h3>Eval history — last 12 runs of the suite</h3>
+      <div class="evalhist" id="dEvalHist"></div>
+      <div style="font-size:12.5px; color:var(--muted); margin-top:6px" id="dEvalNote"></div>
+      <h3>Recent activity</h3>
+      <div id="dEvents" style="font-size:13px"></div>
+      <div class="drawer-actions" id="dActions"></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+
+      /* ================= Demo fleet ================= */
+      var agents = [
+        { id: "inbox-triage", name: "Inbox Triage", team: "Support Ops", model: "sonnet-4.5", version: "v2.4.1",
+          status: "running", runs: 412, spendToday: 38.42, budgetUsed: 612, budgetCap: 900, evalScore: 94, success: 98.6,
+          parts: { quality: 95, cost: 88, time: 92, compliance: 100 },
+          last: "just now", tools: ["gmail.read", "gmail.label", "crm.lookup", "email.draft"],
+          evalHist: [91, 92, 90, 93, 94, 92, 95, 93, 94, 96, 94, 94] },
+        { id: "po-watcher", name: "PO Watcher", team: "Procurement", model: "sonnet-4.5", version: "v1.9.0",
+          status: "running", runs: 268, spendToday: 27.15, budgetUsed: 341, budgetCap: 400, evalScore: 91, success: 97.9,
+          parts: { quality: 92, cost: 86, time: 88, compliance: 96 },
+          last: "2 min ago", tools: ["erp.read", "email.draft", "slack.post"],
+          evalHist: [88, 90, 89, 91, 90, 92, 89, 91, 93, 90, 91, 91] },
+        { id: "invoice-chaser", name: "Invoice Chaser", team: "Finance", model: "gpt-5-mini", version: "v3.1.2",
+          status: "running", runs: 187, spendToday: 31.88, budgetUsed: 460, budgetCap: 500, evalScore: 88, success: 96.4,
+          parts: { quality: 89, cost: 78, time: 90, compliance: 92 },
+          last: "just now", tools: ["erp.read", "erp.write", "email.draft", "email.send"],
+          evalHist: [90, 87, 89, 86, 88, 90, 87, 88, 86, 89, 88, 88] },
+        { id: "helpdesk-drafter", name: "Helpdesk Drafter", team: "IT", model: "sonnet-4.5", version: "v2.0.3",
+          status: "running", runs: 356, spendToday: 24.60, budgetUsed: 388, budgetCap: 650, evalScore: 93, success: 98.1,
+          parts: { quality: 92, cost: 90, time: 90, compliance: 98 },
+          last: "1 min ago", tools: ["tickets.read", "kb.search", "tickets.comment"],
+          evalHist: [90, 91, 93, 92, 94, 91, 93, 92, 94, 93, 92, 93] },
+        { id: "inventory-sentinel", name: "Inventory Sentinel", team: "Supply Chain", model: "llama-3.3-70b · self-hosted", version: "v1.4.7",
+          status: "idle", runs: 94, spendToday: 6.20, budgetUsed: 142, budgetCap: 300, evalScore: 90, success: 97.2,
+          parts: { quality: 87, cost: 92, time: 82, compliance: 95 },
+          last: "26 min ago", tools: ["erp.read", "sheets.read", "slack.post"],
+          evalHist: [87, 89, 88, 90, 89, 91, 88, 90, 89, 90, 91, 90] },
+        { id: "review-responder", name: "Review Responder", team: "Marketing", model: "gpt-5-mini", version: "v2.2.0",
+          status: "running", runs: 141, spendToday: 12.47, budgetUsed: 233, budgetCap: 350, evalScore: 86, success: 95.8,
+          parts: { quality: 82, cost: 80, time: 86, compliance: 90 },
+          last: "4 min ago", tools: ["reviews.read", "social.draft", "brand.kb"],
+          evalHist: [84, 86, 83, 87, 85, 88, 84, 86, 85, 87, 86, 86] },
+        { id: "meeting-scribe", name: "Meeting Scribe", team: "Operations", model: "sonnet-4.5", version: "v1.1.5",
+          status: "paused", runs: 58, spendToday: 8.93, budgetUsed: 176, budgetCap: 300, evalScore: 82, success: 94.9,
+          parts: { quality: 74, cost: 82, time: 74, compliance: 88 },
+          last: "paused 2 h ago", tools: ["calendar.read", "docs.write", "email.draft"],
+          evalHist: [85, 83, 84, 81, 82, 84, 80, 82, 83, 81, 82, 82] },
+        { id: "vendor-scout", name: "Vendor Scout", team: "Procurement", model: "gpt-5-mini", version: "v0.9.8",
+          status: "halted", runs: 12, spendToday: 3.05, budgetUsed: 96, budgetCap: 250, evalScore: 71, success: 89.3,
+          parts: { quality: 64, cost: 70, time: 62, compliance: 72 },
+          last: "halted yesterday", tools: ["web.search", "email.draft"],
+          evalHist: [78, 76, 74, 77, 73, 75, 72, 74, 71, 73, 70, 71] }
+      ];
+
+      var policies = [
+        { id: "approval-gates", name: "Approval gates for sends & writes", desc: "email.send, erp.write, and payments pause for a human approval before executing.", on: true },
+        { id: "hard-stop", name: "Budget hard stop", desc: "An agent that reaches its monthly cap is halted at the gateway — no grace runs.", on: true },
+        { id: "pii-redaction", name: "PII redaction in logs", desc: "Emails, phone numbers, and account IDs are masked before anything is written to the audit trail.", on: true },
+        { id: "eval-gate", name: "Eval floor enforcement", desc: "A version scoring below its suite minimum is paused and its owner is paged.", on: true },
+        { id: "night-freeze", name: "Night freeze (11pm–6am)", desc: "Non-critical agents cannot start new runs overnight. Approvals queue for the morning.", on: false }
+      ];
+
+      /* ================= Eval criteria ================= */
+      var criteria = [
+        { id: "quality", name: "Output quality", weight: 30, on: true,
+          desc: "Eval-suite grading of correctness and completeness — did the agent's work actually hold up when a human checked it?",
+          get: function (a) { return a.parts.quality; } },
+        { id: "cost", name: "Cost efficiency", weight: 25, on: true,
+          desc: "Value per dollar: completed, accepted work weighed against token and tool spend. Cheap and wrong scores low — so does pricey and idle.",
+          get: function (a) { return a.parts.cost; } },
+        { id: "success", name: "Task success rate", weight: 20, on: true,
+          desc: "Share of runs that finish without an error, a retry storm, or a human stepping in to rescue the task.",
+          get: function (a) { return a.success; } },
+        { id: "time", name: "Human time saved", weight: 15, on: true,
+          desc: "Team hours handed back — drafts accepted as-is, chases sent, tickets pre-written — scored against what the agent costs to run.",
+          get: function (a) { return a.parts.time; } },
+        { id: "compliance", name: "Policy compliance", weight: 10, on: true,
+          desc: "Guardrail record: approval gates respected, no blocked tool calls attempted, PII handling rules followed.",
+          get: function (a) { return a.parts.compliance; } }
+      ];
+      function criterionById(id) { for (var i = 0; i < criteria.length; i++) if (criteria[i].id === id) return criteria[i]; return null; }
+      function computeEval(a) {
+        var wsum = 0, total = 0;
+        for (var i = 0; i < criteria.length; i++) {
+          var c = criteria[i];
+          if (!c.on) continue;
+          wsum += c.weight;
+          total += c.weight * c.get(a);
+        }
+        if (!wsum) return a.evalScore;
+        return Math.round(total / wsum);
+      }
+      function recalcEvals() {
+        for (var i = 0; i < agents.length; i++) agents[i].evalScore = computeEval(agents[i]);
+        renderRegistry(); renderKPIs();
+        if (drawerAgent) openDrawer(drawerAgent, true);
+      }
+      function renderCriteria() {
+        var onWeight = 0, onCount = 0, i, c, a;
+        for (i = 0; i < criteria.length; i++) if (criteria[i].on) { onWeight += criteria[i].weight; onCount++; }
+        var html = "";
+        for (i = 0; i < criteria.length; i++) {
+          c = criteria[i];
+          var avg = 0;
+          for (var j = 0; j < agents.length; j++) avg += c.get(agents[j]);
+          avg = (avg / agents.length).toFixed(1);
+          var eff = c.on ? Math.round(c.weight / onWeight * 100) : 0;
+          html += '<div class="policy-row criterion' + (c.on ? "" : " off") + '">' +
+            '<div class="p-text"><div class="p-name">' + esc(c.name) +
+            ' <span class="weight-chip mono">' + (c.on ? eff + "% of score" : "off") + '</span></div>' +
+            '<div class="p-desc">' + esc(c.desc) + '</div>' +
+            '<div class="p-desc mono" style="font-size:12px">Fleet average ' + avg + ' / 100 · base weight ' + c.weight + '%</div></div>' +
+            '<button class="switch" type="button" role="switch" aria-checked="' + c.on + '" data-criterion="' + c.id +
+            '" aria-label="Toggle criterion: ' + esc(c.name) + '"></button></div>';
+        }
+        $("criteriaList").innerHTML = html;
+        $("criteriaSummary").textContent = onCount + " of " + criteria.length + " criteria active · weights renormalized to 100% across the criteria still on";
+      }
+
+      /* ================= State ================= */
+      var feedPaused = false;
+      var activeFilter = "all";
+      var searchTerm = "";
+      var approvals = 2;
+      var events = [];           /* newest first */
+      var drawerAgent = null;
+      var editingId = null;
+      var haltArmed = false, haltTimer = null;
+
+      /* ================= Helpers ================= */
+      function $(id) { return document.getElementById(id); }
+      function money(n) { return "$" + n.toFixed(2); }
+      function nowTime() {
+        var d = new Date();
+        function p(x) { return (x < 10 ? "0" : "") + x; }
+        return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function byId(id) { for (var i = 0; i < agents.length; i++) if (agents[i].id === id) return agents[i]; return null; }
+      function allHalted() { return agents.every(function (a) { return a.status === "halted"; }); }
+      function updateHaltBtn() {
+        var btn = $("haltAllBtn");
+        if (!btn || haltArmed) return;
+        if (allHalted()) {
+          btn.textContent = "Restart All Agents";
+          btn.classList.remove("btn-halt");
+          btn.classList.add("btn-restart");
+        } else {
+          btn.textContent = "Halt All Agents";
+          btn.classList.add("btn-halt");
+          btn.classList.remove("btn-restart");
+        }
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+      }
+
+      /* ================= Audit feed ================= */
+      function addEvent(agentName, text, tag, tagLabel) {
+        events.unshift({ t: nowTime(), who: agentName, text: text, tag: tag || "", tagLabel: tagLabel || "" });
+        if (events.length > 60) events.pop();
+        renderFeed();
+        if (drawerAgent) renderDrawerEvents(drawerAgent);
+      }
+      function renderFeed() {
+        var html = "";
+        for (var i = 0; i < Math.min(events.length, 22); i++) {
+          var e = events[i];
+          html += '<div class="event"><span class="t">' + e.t + '</span><div class="what">' +
+            '<span class="who">' + esc(e.who) + '</span> ' + esc(e.text) +
+            (e.tag ? '<span class="tag ' + e.tag + '">' + esc(e.tagLabel) + '</span>' : '') +
+            '</div></div>';
+        }
+        $("feed").innerHTML = html || '<p class="empty-note">Feed is quiet.</p>';
+      }
+
+      /* ================= KPIs ================= */
+      function renderKPIs() {
+        var running = 0, runs = 0, spend = 0, evalSum = 0;
+        for (var i = 0; i < agents.length; i++) {
+          var a = agents[i];
+          if (a.status === "running") running++;
+          runs += a.runs; spend += a.spendToday; evalSum += a.evalScore;
+        }
+        $("kpiAgents").textContent = running + " / " + agents.length;
+        $("kpiAgentsDelta").textContent = agents.filter(function (a) { return a.status === "halted"; }).length + " halted · " +
+          agents.filter(function (a) { return a.status === "paused"; }).length + " paused";
+        $("kpiRuns").textContent = runs.toLocaleString("en-US");
+        $("kpiSpend").textContent = money(spend);
+        $("kpiEval").textContent = (evalSum / agents.length).toFixed(1);
+        $("kpiApprovals").textContent = approvals;
+        var haltedCount = 0, pausedCount = 0, budgetHot = false, evalLow = false;
+        for (var j = 0; j < agents.length; j++) {
+          if (agents[j].status === "halted") haltedCount++;
+          if (agents[j].status === "paused") pausedCount++;
+          if (budgetPct(agents[j]) >= 90) budgetHot = true;
+          if (agents[j].evalScore < 85) evalLow = true;
+        }
+        var pill = document.querySelector(".health");
+        var txt = $("healthText");
+        if (agents.every(function (a) { return a.status === "halted"; })) {
+          pill.className = "health bad"; txt.textContent = "FLEET HALTED";
+        } else if (haltedCount || pausedCount || budgetHot || evalLow) {
+          pill.className = "health warn";
+          var parts = [];
+          if (haltedCount) parts.push(haltedCount + " halted");
+          if (pausedCount) parts.push(pausedCount + " paused");
+          if (budgetHot) parts.push("budget warning");
+          if (evalLow) parts.push("eval below floor");
+          txt.textContent = "ATTENTION REQUIRED — " + parts.join(" · ").toUpperCase();
+        } else if (running === 0) {
+          pill.className = "health warn"; txt.textContent = "NO AGENTS RUNNING";
+        } else {
+          pill.className = "health"; txt.textContent = "ALL SYSTEMS NOMINAL";
+        }
+        updateHaltBtn();
+      }
+
+      /* ================= Registry ================= */
+      function statusBadge(a) { return '<span class="badge ' + a.status + '">' + a.status.toUpperCase() + '</span>'; }
+      function budgetPct(a) { return Math.min(100, Math.round(a.budgetUsed / a.budgetCap * 100)); }
+
+      function renderRegistry() {
+        var html = "", visible = 0;
+        for (var i = 0; i < agents.length; i++) {
+          var a = agents[i];
+          if (activeFilter !== "all" && a.status !== activeFilter) continue;
+          if (searchTerm && (a.name + " " + a.team + " " + a.model).toLowerCase().indexOf(searchTerm) === -1) continue;
+          visible++;
+          var pct = budgetPct(a);
+          var bClass = pct >= 90 ? "over" : (pct >= 75 ? "hot" : "");
+          var eClass = a.evalScore < 85 ? "low" : "";
+          var pauseLabel = a.status === "paused" ? "Resume" : "Pause";
+          var pauseDisabled = (a.status === "halted" || a.status === "idle") ? " disabled" : "";
+          html +=
+          '<article class="agent' + (a.status === "halted" ? " is-halted" : "") + '">' +
+            '<div class="agent-top">' +
+              '<span class="status-dot ' + a.status + '"></span>' +
+              '<span class="agent-name"><button type="button" data-act="inspect" data-id="' + a.id + '">' + esc(a.name) + '</button></span>' +
+              statusBadge(a) +
+            '</div>' +
+            '<div class="agent-actions">' +
+              '<button class="icon-btn" type="button" data-act="edit" data-id="' + a.id + '" aria-label="Edit monthly budget for ' + esc(a.name) + '" title="Edit monthly budget" aria-expanded="' + (editingId === a.id) + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.8 4.2a1.8 1.8 0 0 1 2.6 0l.4.4a1.8 1.8 0 0 1 0 2.6L8.2 18.8 3.5 20l1.2-4.7z"/><path d="m14.8 6.2 3 3"/></svg>' +
+              '</button>' +
+              '<button class="icon-btn" type="button" data-act="pause" data-id="' + a.id + '"' + pauseDisabled +
+                ' aria-label="' + pauseLabel + ' ' + esc(a.name) + '" title="' + pauseLabel + '">' +
+                (a.status === "paused"
+                  ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'
+                  : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1"/></svg>') +
+              '</button>' +
+              (a.status === "halted"
+                ? '<button class="icon-btn" type="button" data-act="revive" data-id="' + a.id + '" aria-label="Restart ' + esc(a.name) + '" title="Restart agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></button>'
+                : '<button class="icon-btn danger" type="button" data-act="halt" data-id="' + a.id + '" aria-label="Halt ' + esc(a.name) + '" title="Halt agent — revokes its gateway token"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><rect x="8" y="8" width="8" height="8" rx="1" fill="currentColor" stroke="none"/></svg></button>') +
+            '</div>' +
+            '<div class="agent-meta">' + esc(a.team) + ' · <span class="mono">' + esc(a.model) + '</span> · <span class="mono">' + esc(a.version) + '</span> · last active ' + esc(a.last) + '</div>' +
+            '<div class="agent-stats">' +
+              '<div class="stat"><div class="s-label">Runs today</div><div class="s-value">' + a.runs + '</div></div>' +
+              '<div class="stat"><div class="s-label">Spend today</div><div class="s-value">' + money(a.spendToday) + '</div></div>' +
+              '<div class="stat"><div class="s-label">Eval score</div><div class="s-value">' + a.evalScore + '</div><div class="evalbar ' + eClass + '"><div style="width:' + a.evalScore + '%"></div></div></div>' +
+              '<div class="stat"><div class="s-label">Budget · Dec</div><div class="s-value">' + pct + '%</div><div class="budgetbar ' + bClass + '"><div style="width:' + pct + '%"></div></div></div>' +
+            '</div>' +
+            (editingId === a.id ? budgetEditorHtml(a) : '') +
+          '</article>';
+        }
+        $("agentList").innerHTML = html;
+        $("emptyNote").hidden = visible > 0;
+      }
+
+      /* ================= Budget editing ================= */
+      function capQuickBtn(a, d) {
+        return '<button class="chip" type="button" data-act="cap-quick" data-id="' + a.id + '" data-delta="' + d + '">' +
+          (d > 0 ? "+$" + d : "−$" + Math.abs(d)) + '</button>';
+      }
+      function budgetEditorHtml(a) {
+        var pct = budgetPct(a);
+        return '<div class="budget-edit">' +
+          '<label for="cap-' + a.id + '">Monthly budget cap — ' + esc(a.name) + '</label>' +
+          '<div class="be-row">' +
+            '<span class="be-input"><span class="cur">$</span>' +
+            '<input type="number" id="cap-' + a.id + '" class="cap-input" data-id="' + a.id + '" value="' + a.budgetCap +
+              '" min="1" step="25" inputmode="numeric" aria-label="Monthly budget cap in dollars for ' + esc(a.name) + '"></span>' +
+            '<button class="btn btn-accent btn-small" type="button" data-act="cap-save" data-id="' + a.id + '">Save cap</button>' +
+            '<button class="btn btn-small" type="button" data-act="cap-cancel" data-id="' + a.id + '">Cancel</button>' +
+          '</div>' +
+          '<div class="be-quick" role="group" aria-label="Quick budget adjustments">' +
+            capQuickBtn(a, -100) + capQuickBtn(a, -50) + capQuickBtn(a, 50) + capQuickBtn(a, 100) +
+          '</div>' +
+          '<div class="be-note" id="capNote-' + a.id + '">$' + a.budgetUsed + ' already spent this month — ' + pct +
+            '% of the current $' + a.budgetCap + ' cap. Saving writes the change to the audit trail.</div>' +
+        '</div>';
+      }
+      function saveCap(a) {
+        var inp = $("cap-" + a.id);
+        var note = $("capNote-" + a.id);
+        var val = inp ? parseFloat(inp.value) : NaN;
+        if (!isFinite(val) || val < 1) {
+          if (note) { note.textContent = "Enter a cap of at least $1."; note.classList.add("error"); }
+          if (inp) inp.focus();
+          return;
+        }
+        val = Math.round(val);
+        if (val === a.budgetCap) { editingId = null; renderRegistry(); return; }
+        var old = a.budgetCap;
+        a.budgetCap = val;
+        editingId = null;
+        addEvent(a.name, "— monthly budget cap changed from $" + old + " to $" + val + " by an operator.", "policy", "BUDGET");
+        renderRegistry(); renderKPIs();
+        if (drawerAgent && drawerAgent.id === a.id) openDrawer(a, true);
+        toast(a.name + " budget cap set to $" + val + ".");
+      }
+
+      /* ================= Policies ================= */
+      function renderPolicies() {
+        var html = "";
+        for (var i = 0; i < policies.length; i++) {
+          var p = policies[i];
+          html += '<div class="policy-row"><div class="p-text"><div class="p-name">' + esc(p.name) + '</div>' +
+            '<div class="p-desc">' + esc(p.desc) + '</div></div>' +
+            '<button class="switch" type="button" role="switch" aria-checked="' + p.on + '" data-policy="' + p.id +
+            '" aria-label="Toggle policy: ' + esc(p.name) + '"></button></div>';
+        }
+        $("policyList").innerHTML = html;
+      }
+
+      /* ================= Drawer ================= */
+      function openDrawer(a, skipFocus) {
+        drawerAgent = a;
+        $("dName").textContent = a.name;
+        $("dId").textContent = "agent/" + a.id;
+        $("dBadge").innerHTML = statusBadge(a);
+        $("dModel").textContent = a.model;
+        $("dTeam").textContent = a.team;
+        $("dVersion").textContent = a.version;
+        $("dRuns").textContent = a.runs;
+        $("dSuccess").textContent = a.success + "%";
+        $("dLast").textContent = a.last;
+        var pct = budgetPct(a);
+        $("dBudgetText").textContent = "$" + a.budgetUsed + " of $" + a.budgetCap + " used (" + pct + "%)";
+        var bar = $("dBudgetBar");
+        bar.className = "budgetbar " + (pct >= 90 ? "over" : (pct >= 75 ? "hot" : ""));
+        bar.style.height = "8px";
+        bar.firstElementChild.style.width = pct + "%";
+        var tools = "";
+        for (var i = 0; i < a.tools.length; i++) tools += '<span class="mono">' + esc(a.tools[i]) + '</span>';
+        $("dTools").innerHTML = tools;
+        var hist = "";
+        for (var j = 0; j < a.evalHist.length; j++) {
+          hist += '<div class="bar" data-v="' + a.evalHist[j] + '" style="height:' + Math.round(a.evalHist[j] * 0.62) + 'px"></div>';
+        }
+        $("dEvalHist").innerHTML = hist;
+        $("dEvalNote").textContent = "Current score " + a.evalScore + " · suite floor 85 · " +
+          (a.evalScore >= 85 ? "passing — eligible to run unsupervised." : "below floor — eval gate would pause this agent.");
+        renderDrawerEvents(a);
+        var acts = "";
+        if (a.status === "halted") {
+          acts = '<button class="btn btn-accent" type="button" data-dact="revive">Restart agent</button>';
+        } else {
+          acts = '<button class="btn" type="button" data-dact="pause">' + (a.status === "paused" ? "Resume agent" : "Pause agent") + '</button>' +
+                 '<button class="btn btn-halt" type="button" data-dact="halt">Halt agent</button>';
+        }
+        $("dActions").innerHTML = acts;
+        $("scrim").classList.add("open");
+        $("drawer").classList.add("open");
+        $("drawer").setAttribute("aria-hidden", "false");
+        if (!skipFocus) $("drawerClose").focus();
+      }
+      function renderDrawerEvents(a) {
+        var mine = events.filter(function (e) { return e.who === a.name; }).slice(0, 5);
+        if (!mine.length) { $("dEvents").innerHTML = '<span style="color:var(--muted)">No events recorded yet this session.</span>'; return; }
+        var html = "";
+        for (var i = 0; i < mine.length; i++) {
+          html += '<div style="padding:6px 0; border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--faint); font-size:11.5px">' +
+            mine[i].t + '</span> ' + esc(mine[i].text) + '</div>';
+        }
+        $("dEvents").innerHTML = html;
+      }
+      function closeDrawer() {
+        drawerAgent = null;
+        $("scrim").classList.remove("open");
+        $("drawer").classList.remove("open");
+        $("drawer").setAttribute("aria-hidden", "true");
+      }
+
+      /* ================= Actions ================= */
+      function setStatus(a, status, logText, tag, tagLabel) {
+        a.status = status;
+        if (status === "running") a.last = "just now";
+        if (status === "paused") a.last = "paused just now";
+        if (status === "halted") a.last = "halted just now";
+        addEvent(a.name, logText, tag, tagLabel);
+        renderRegistry(); renderKPIs();
+        if (drawerAgent && drawerAgent.id === a.id) openDrawer(a, true);
+      }
+      function doHalt(a) {
+        setStatus(a, "halted", "was halted by an operator. Gateway token revoked mid-run; in-flight tool calls cancelled.", "alert", "HALT");
+        toast(a.name + " halted — gateway token revoked.");
+      }
+      function doPause(a) {
+        if (a.status === "paused") setStatus(a, "running", "was resumed by an operator.", "system", "RESUME");
+        else setStatus(a, "paused", "was paused by an operator. Queued runs held, none dropped.", "system", "PAUSE");
+      }
+      function doRevive(a) {
+        setStatus(a, "running", "was restarted by an operator after passing a startup eval check (" + a.evalScore + "/100).", "eval", "RESTART");
+        toast(a.name + " restarted.");
+      }
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-act]");
+        if (btn && !btn.disabled) {
+          var a = byId(btn.getAttribute("data-id"));
+          if (!a) return;
+          var act = btn.getAttribute("data-act");
+          if (act === "inspect") openDrawer(a);
+          if (act === "halt") doHalt(a);
+          if (act === "pause") doPause(a);
+          if (act === "revive") doRevive(a);
+          if (act === "edit") {
+            editingId = (editingId === a.id) ? null : a.id;
+            renderRegistry();
+            if (editingId === a.id) {
+              var inp = $("cap-" + a.id);
+              if (inp) { inp.focus(); inp.select(); }
+            }
+          }
+          if (act === "cap-cancel") { editingId = null; renderRegistry(); }
+          if (act === "cap-quick") {
+            var qi = $("cap-" + a.id);
+            if (qi) {
+              var nv = (parseInt(qi.value, 10) || 0) + parseInt(btn.getAttribute("data-delta"), 10);
+              qi.value = Math.max(1, nv);
+              qi.focus(); qi.select();
+            }
+          }
+          if (act === "cap-save") saveCap(a);
+          return;
+        }
+        var dbtn = ev.target.closest("[data-dact]");
+        if (dbtn && drawerAgent) {
+          var dact = dbtn.getAttribute("data-dact");
+          if (dact === "halt") doHalt(drawerAgent);
+          if (dact === "pause") doPause(drawerAgent);
+          if (dact === "revive") doRevive(drawerAgent);
+          return;
+        }
+        var sw = ev.target.closest("[data-policy]");
+        if (sw) {
+          var pid = sw.getAttribute("data-policy");
+          for (var i = 0; i < policies.length; i++) {
+            if (policies[i].id === pid) {
+              policies[i].on = !policies[i].on;
+              sw.setAttribute("aria-checked", policies[i].on);
+              addEvent("Policy engine", "— “" + policies[i].name + "” turned " + (policies[i].on ? "ON" : "OFF") + " fleet-wide by an operator.", "policy", "POLICY");
+              toast("Policy " + (policies[i].on ? "enabled" : "disabled") + ": " + policies[i].name);
+            }
+          }
+        }
+      });
+
+      /* ================= Header controls ================= */
+      $("pauseBtn").addEventListener("click", function () {
+        feedPaused = !feedPaused;
+        this.textContent = feedPaused ? "Resume live feed" : "Pause live feed";
+        this.setAttribute("aria-pressed", feedPaused);
+        var pill = $("livePill");
+        pill.classList.toggle("off", feedPaused);
+        pill.innerHTML = '<span class="dot"></span>' + (feedPaused ? "PAUSED" : "LIVE");
+        if (!feedPaused) addEvent("Scala Agentium", "— live feed resumed.", "system", "FEED");
+      });
+
+      $("haltAllBtn").addEventListener("click", function () {
+        var btn = this;
+        if (allHalted()) {
+          for (var r = 0; r < agents.length; r++) {
+            agents[r].status = "running"; agents[r].last = "just now";
+          }
+          addEvent("Scala Agentium", "— RESTART ALL: every agent restarted by an operator; gateway tokens re-issued and startup eval checks passed.", "eval", "RESTART ALL");
+          renderRegistry(); renderKPIs();
+          if (drawerAgent) openDrawer(drawerAgent, true);
+          toast("All agents restarted.");
+          return;
+        }
+        if (!haltArmed) {
+          haltArmed = true;
+          btn.classList.add("armed");
+          btn.textContent = "Tap again to confirm halt";
+          haltTimer = setTimeout(function () {
+            haltArmed = false; btn.classList.remove("armed"); updateHaltBtn();
+          }, 4000);
+          return;
+        }
+        clearTimeout(haltTimer);
+        haltArmed = false;
+        btn.classList.remove("armed");
+        var n = 0;
+        for (var i = 0; i < agents.length; i++) {
+          if (agents[i].status !== "halted") { agents[i].status = "halted"; agents[i].last = "halted just now"; n++; }
+        }
+        addEvent("Scala Agentium", "— EMERGENCY HALT: all " + n + " active agents stopped and gateway tokens revoked by an operator.", "alert", "HALT ALL");
+        renderRegistry(); renderKPIs();
+        if (drawerAgent) openDrawer(drawerAgent, true);
+        toast("Fleet halted. All gateway tokens revoked.");
+      });
+
+      $("evalBtn").addEventListener("click", function () {
+        var card = $("evalCard");
+        var show = card.hidden;
+        card.hidden = !show;
+        this.textContent = show ? "Hide Eval Score Criteria" : "Show Eval Score Criteria";
+        this.setAttribute("aria-expanded", show ? "true" : "false");
+      });
+
+      $("criteriaList").addEventListener("click", function (ev) {
+        var sw = ev.target.closest("[data-criterion]");
+        if (!sw) return;
+        var c = criterionById(sw.getAttribute("data-criterion"));
+        if (!c) return;
+        if (c.on && criteria.filter(function (x) { return x.on; }).length === 1) {
+          toast("At least one criterion has to stay on.");
+          return;
+        }
+        c.on = !c.on;
+        renderCriteria();
+        recalcEvals();
+        addEvent("Eval suite", "— criterion “" + c.name + "” turned " + (c.on ? "ON" : "OFF") + " by an operator. Fleet eval scores recalculated.", "eval", "EVAL");
+        toast(c.name + (c.on ? " on" : " off") + " — eval scores recalculated.");
+      });
+
+      $("raiseCapBtn").addEventListener("click", function () {
+        var a = byId("invoice-chaser");
+        a.budgetCap += 100;
+        addEvent("Invoice Chaser", "— monthly budget cap raised to $" + a.budgetCap + " by an operator (Finance approval ref #FIN-2214).", "policy", "BUDGET");
+        $("budgetAlertText").textContent = "Cap raised. Invoice Chaser is now at " + budgetPct(a) + "% of its December budget ($" + a.budgetUsed + " of $" + a.budgetCap + ").";
+        renderRegistry();
+        toast("Invoice Chaser cap raised to $" + a.budgetCap + ".");
+      });
+      $("dismissAlertBtn").addEventListener("click", function () { $("budgetAlert").style.display = "none"; });
+
+      /* ================= Filters & search ================= */
+      $("filterChips").addEventListener("click", function (ev) {
+        var chip = ev.target.closest("[data-filter]");
+        if (!chip) return;
+        activeFilter = chip.getAttribute("data-filter");
+        var chips = this.querySelectorAll(".chip");
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", chips[i] === chip ? "true" : "false");
+        renderRegistry();
+      });
+      $("searchInput").addEventListener("input", function () {
+        searchTerm = this.value.trim().toLowerCase();
+        renderRegistry();
+      });
+      $("agentList").addEventListener("keydown", function (ev) {
+        if (!ev.target.classList || !ev.target.classList.contains("cap-input")) return;
+        var a = byId(ev.target.getAttribute("data-id"));
+        if (!a) return;
+        if (ev.key === "Enter") { ev.preventDefault(); saveCap(a); }
+        if (ev.key === "Escape") { editingId = null; renderRegistry(); }
+      });
+
+      /* ================= Drawer close ================= */
+      $("drawerClose").addEventListener("click", closeDrawer);
+      $("scrim").addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeDrawer(); });
+
+      /* ================= Live simulation ================= */
+      var runTemplates = [
+        { text: "completed a run in 4.2s — 12,480 tokens, $0.19.", tag: "tool", label: "RUN" },
+        { text: "called erp.read · purchase_orders (filter: overdue) — 200 OK in 310ms.", tag: "tool", label: "TOOL" },
+        { text: "drafted 3 outbound emails and queued them for approval.", tag: "tool", label: "DRAFT" },
+        { text: "called email.draft — approval gate checked, no send attempted.", tag: "policy", label: "POLICY" },
+        { text: "finished a batch of 25 items — 25 succeeded, 0 retried.", tag: "tool", label: "RUN" },
+        { text: "called kb.search · “refund policy exceptions” — 6 results, top hit used.", tag: "tool", label: "TOOL" },
+        { text: "flagged an anomaly for human review instead of acting on it.", tag: "policy", label: "REVIEW" },
+        { text: "completed a run in 2.8s — 8,120 tokens, $0.11.", tag: "tool", label: "RUN" }
+      ];
+      function tick() {
+        if (feedPaused) return;
+        var running = agents.filter(function (a) { return a.status === "running"; });
+        if (!running.length) return;
+        var a = running[Math.floor(Math.random() * running.length)];
+        var t = runTemplates[Math.floor(Math.random() * runTemplates.length)];
+        a.runs += Math.floor(Math.random() * 4) + 1;
+        a.spendToday += Math.round((Math.random() * 0.6 + 0.08) * 100) / 100;
+        a.budgetUsed += 1;
+        a.last = "just now";
+        addEvent(a.name, t.text, t.tag, t.label);
+        renderKPIs();
+        /* refresh the visible row numbers, but never rebuild a tile while its budget editor is open */
+        if (!editingId) renderRegistry();
+      }
+
+      function clockTick() { $("clock").textContent = nowTime() + " local"; }
+
+      /* ================= Seed feed ================= */
+      var seed = [
+        ["Vendor Scout", "remains halted — eval score 71 is below the suite floor of 85. Owner paged.", "alert", "EVAL GATE"],
+        ["Invoice Chaser", "sent a payment reminder to a vendor — approved by Dana R. in 3m 12s.", "policy", "APPROVED"],
+        ["PO Watcher", "flagged PO #8841 as 6 days overdue and drafted a follow-up for the buyer.", "tool", "RUN"],
+        ["Helpdesk Drafter", "drafted replies for 14 tickets; 13 accepted by agents without edits.", "eval", "EVAL 93"],
+        ["Meeting Scribe", "was paused by an operator. Reason noted: “summary tone off — reviewing prompts.”", "system", "PAUSE"],
+        ["Inbox Triage", "labeled and routed 212 messages; 4 marked urgent and escalated to a human.", "tool", "RUN"],
+        ["Scala Agentium", "— nightly eval suite procurement-v3 finished: 7 of 8 agents above floor.", "eval", "EVALS"]
+      ];
+      for (var s = seed.length - 1; s >= 0; s--) {
+        events.push({ t: nowTime(), who: seed[s][0], text: seed[s][1], tag: seed[s][2], tagLabel: seed[s][3] });
+      }
+
+      renderPolicies();
+      renderCriteria();
+      recalcEvals();
+      renderFeed();
+      clockTick();
+      setInterval(clockTick, 1000);
+      setInterval(tick, 3400);
+    </script>
+  </body>
+</html>
